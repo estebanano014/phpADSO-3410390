@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funciones PHP – Grupo 2 (Diapositivas)</title>
+<style>
+  :root { --bg:#f5f7fb; --card:#fff; --txt:#1d2433; --mut:#5b6578; --acc:#4f46e5; --code:#0f172a; --ct:#e2e8f0; --bd:#dde3ee; --ok:#22c55e; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0f1420; --card:#171d2c; --txt:#e8ecf5; --mut:#9aa6bd; --acc:#8b8bff; --code:#0a0e18; --bd:#2a3350; } }
+  * { box-sizing:border-box; }
+  html, body { height:100%; margin:0; }
+  body { font-family:system-ui,"Segoe UI",sans-serif; background:var(--bg); color:var(--txt); overflow:hidden; }
+  .slide { display:none; height:100%; padding:4vh 6vw 9vh; flex-direction:column; justify-content:center; animation:in .3s; }
+  .slide.on { display:flex; }
+  @keyframes in { from { opacity:0; transform:translateX(20px); } to { opacity:1; transform:none; } }
+  h1 { font-size:clamp(2rem,6vw,4rem); margin:.2em 0; }
+  h2 { font-size:clamp(1.5rem,3.6vw,2.6rem); margin:0 0 .3em; color:var(--acc); }
+  p, li { font-size:clamp(1rem,2vw,1.4rem); line-height:1.5; }
+  .badge { align-self:flex-start; background:var(--acc); color:#fff; padding:4px 16px; border-radius:999px; font-weight:600; }
+  .center { text-align:center; align-items:center; }
+  .center .badge { align-self:center; }
+  .tag { color:var(--mut); font-size:clamp(.8rem,1.5vw,1.1rem); text-transform:uppercase; letter-spacing:.08em; }
+  .cols { display:grid; grid-template-columns:1.3fr 1fr; gap:3vw; align-items:start; }
+  @media (max-width:760px) { .cols { grid-template-columns:1fr; } }
+  pre { background:var(--code); color:var(--ct); padding:14px 16px; border-radius:10px; overflow:auto; font-size:clamp(.72rem,1.5vw,1.05rem); margin:0 0 10px; line-height:1.45; }
+  pre.out { border-left:5px solid var(--ok); }
+  .syn { font-family:Consolas,monospace; color:var(--acc); font-size:clamp(.8rem,1.6vw,1.15rem); }
+  ul { margin:.3em 0; padding-left:1.2em; }
+  table { border-collapse:collapse; width:100%; background:var(--card); font-size:clamp(.9rem,1.9vw,1.3rem); }
+  th, td { border:1px solid var(--bd); padding:.6em .8em; text-align:left; }
+  th { background:var(--acc); color:#fff; }
+  .nav { position:fixed; bottom:0; left:0; right:0; display:flex; justify-content:space-between; align-items:center; padding:1.2vh 4vw; background:var(--card); border-top:1px solid var(--bd); }
+  .nav button { background:var(--acc); color:#fff; border:0; padding:.5em 1.2em; border-radius:8px; font-size:1rem; cursor:pointer; }
+  .nav span { color:var(--mut); font-size:.9rem; }
+</style>
+</head>
+<body>
+
+<!-- 1. Portada -->
+<section class="slide center on">
+  <span class="badge">Grupo 2</span>
+  <h1>Taller de Funciones PHP</h1>
+  <p>Esteban · Santiago · Miguel</p>
+  <p class="tag">9 funciones · ejemplos funcionales · evidencias</p>
+</section>
+
+<!-- 2. Reparto -->
+<section class="slide">
+  <h2>Distribución de funciones</h2>
+  <table>
+    <tr><th>Integrante</th><th>Tema</th><th>Funciones</th></tr>
+    <tr><td>Esteban</td><td>Arrays y cadenas</td><td>implode(), array_fill(), array_merge()</td></tr>
+    <tr><td>Santiago</td><td>Archivos e inclusión</td><td>include(), include_once(), glob()</td></tr>
+    <tr><td>Miguel</td><td>Variables y web</td><td>gettype(), isset(), header()</td></tr>
+  </table>
+  <p class="tag">Probado en XAMPP / Laragon · http://localhost/grupo2/</p>
+</section>
+
+<!-- 3. implode -->
+<section class="slide">
+  <span class="tag">Esteban · Arrays y cadenas · 1/3</span>
+  <h2>implode()</h2>
+  <div class="cols">
+    <div>
+<pre>&lt;?php
+$frutas = ['Manzana', 'Pera', 'Uva'];
+// Une el array con un separador
+echo implode(', ', $frutas);
+?&gt;</pre>
+<pre class="out">Manzana, Pera, Uva</pre>
+    </div>
+    <div>
+      <p>Une los elementos de un array en una sola cadena.</p>
+      <p class="syn">implode(string $sep, array $arr): string</p>
+      <ul><li>Inversa de <code>explode()</code></li><li>Útil para listas, CSV y SQL</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- 4. array_fill -->
+<section class="slide">
+  <span class="tag">Esteban · Arrays y cadenas · 2/3</span>
+  <h2>array_fill()</h2>
+  <div class="cols">
+    <div>
+<pre>&lt;?php
+// 3 elementos desde el índice 5
+$l = array_fill(5, 3, 'vacío');
+echo "&lt;pre&gt;"; print_r($l);
+?&gt;</pre>
+<pre class="out">[5] =&gt; vacío
+[6] =&gt; vacío
+[7] =&gt; vacío</pre>
+    </div>
+    <div>
+      <p>Crea un array con el mismo valor repetido.</p>
+      <p class="syn">array_fill(int $inicio, int $cant, mixed $valor)</p>
+      <ul><li>Sirve para inicializar contadores</li><li>En PHP 8, cantidad ≥ 0</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- 5. array_merge -->
+<section class="slide">
+  <span class="tag">Esteban · Arrays y cadenas · 3/3</span>
+  <h2>array_merge()</h2>
+  <div class="cols">
+    <div>
+<pre>&lt;?php
+$a = ['rojo', 'verde'];
+$b = ['azul', 'amarillo'];
+print_r(array_merge($a, $b));
+// Claves de texto: gana la última
+print_r(array_merge(['p'=&gt;'Col'], ['p'=&gt;'Perú']));
+?&gt;</pre>
+<pre class="out">rojo, verde, azul, amarillo
+[p] =&gt; Perú</pre>
+    </div>
+    <div>
+      <p>Combina uno o más arrays en uno solo.</p>
+      <p class="syn">array_merge(array ...$arrays): array</p>
+      <ul><li>Índices numéricos se renumeran</li><li>Claves de texto repetidas se sobrescriben</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- 6. include -->
+<section class="slide">
+  <span class="tag">Santiago · Archivos e inclusión · 1/3</span>
+  <h2>include()</h2>
+  <div class="cols">
+    <div>
+<pre>&lt;?php // cabecera.php
+echo "&lt;h2&gt;Mi Sitio Web&lt;/h2&gt;";
+
+// include.php
+include 'cabecera.php';
+include 'no_existe.php'; // solo warning
+echo "Sigue ejecutándose";
+?&gt;</pre>
+<pre class="out">Mi Sitio Web
+Warning: include(no_existe.php)...
+Sigue ejecutándose</pre>
+    </div>
+    <div>
+      <p>Inserta y ejecuta otro archivo PHP.</p>
+      <p class="syn">include 'ruta/archivo.php';</p>
+      <ul><li>Reutiliza cabeceras y menús</li><li>Si falta, avisa y continúa</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- 7. include_once -->
+<section class="slide">
+  <span class="tag">Santiago · Archivos e inclusión · 2/3</span>
+  <h2>include_once()</h2>
+  <div class="cols">
+    <div>
+<pre>&lt;?php // funciones.php
+function saludar($n) { return "Hola, $n"; }
+
+// include_once.php
+include_once 'funciones.php';
+include_once 'funciones.php'; // se ignora
+echo saludar('Grupo 2');
+?&gt;</pre>
+<pre class="out">Hola, Grupo 2</pre>
+    </div>
+    <div>
+      <p>Como include, pero no repite un archivo ya cargado.</p>
+      <p class="syn">include_once 'ruta/archivo.php';</p>
+      <ul><li>Evita redeclarar funciones o clases</li><li>Ideal para configuración</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- 8. glob -->
+<section class="slide">
+  <span class="tag">Santiago · Archivos e inclusión · 3/3</span>
+  <h2>glob()</h2>
+  <div class="cols">
+    <div>
+<pre>&lt;?php
+$f = glob(__DIR__ . '/*.php');
+foreach ($f as $ruta) {
+    echo basename($ruta) . "&lt;br&gt;";
+}
+echo "Total: " . count($f);
+?&gt;</pre>
+<pre class="out">glob.php
+implode.php
+include.php ...
+Total: 9</pre>
+    </div>
+    <div>
+      <p>Busca archivos que coincidan con un patrón.</p>
+      <p class="syn">glob(string $patron, int $flags = 0)</p>
+      <ul><li>Devuelve un array de rutas</li><li>Comodines: <code>*</code>, <code>?</code>, <code>{ }</code></li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- 9. gettype -->
+<section class="slide">
+  <span class="tag">Miguel · Variables y web · 1/3</span>
+  <h2>gettype()</h2>
+  <div class="cols">
+    <div>
+<pre>&lt;?php
+$edad = 20;
+echo gettype($edad);
+?&gt;</pre>
+<pre class="out">integer</pre>
+    </div>
+    <div>
+      <p>Devuelve el tipo de una variable como texto.</p>
+      <p class="syn">gettype(mixed $valor): string</p>
+      <ul><li>Decimales: "double"</li><li>Para validar, usar <code>is_int()</code>, <code>is_string()</code>…</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- 10. isset -->
+<section class="slide">
+  <span class="tag">Miguel · Variables y web · 2/3</span>
+  <h2>isset()</h2>
+  <div class="cols">
+    <div>
+<pre>&lt;?php
+$nombre = "Miguel";
+
+if (isset($nombre)) {
+    echo "La variable existe";
+} else {
+    echo "La variable no existe";
+}
+?&gt;</pre>
+<pre class="out">La variable existe</pre>
+    </div>
+    <div>
+      <p>Comprueba que una variable exista y no sea null.</p>
+      <p class="syn">isset(mixed $var, ...): bool</p>
+      <ul><li>Clave para $_GET, $_POST, $_SESSION</li><li>Escapar con <code>htmlspecialchars()</code></li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- 11. header -->
+<section class="slide">
+  <span class="tag">Miguel · Variables y web · 3/3</span>
+  <h2>header()</h2>
+  <div class="cols">
+    <div>
+<pre>&lt;?php
+header('Content-Type: text/plain; charset=utf-8');
+
+echo "Hola desde PHP";
+?&gt;</pre>
+<pre class="out">Hola desde PHP</pre>
+    </div>
+    <div>
+      <p>Envía una cabecera HTTP al navegador.</p>
+      <p class="syn">header(string $cabecera, bool $reemplazar = true)</p>
+      <ul><li>Error común: "headers already sent"</li><li>Tras <code>Location</code>, usar <code>exit</code></li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- 12. Cierre -->
+<section class="slide center">
+  <span class="badge">Grupo 2</span>
+  <h1>¡Gracias!</h1>
+  <p>Arrays · Archivos · Variables y web</p>
+  <p class="tag">¿Preguntas?</p>
+</section>
+
+<div class="nav">
+  <button id="prev">← Anterior</button>
+  <span id="count"></span>
+  <button id="next">Siguiente →</button>
+</div>
+
+<script>
+  // Navegación de diapositivas: botones, flechas, espacio y tecla F (pantalla completa)
+  const slides = document.querySelectorAll('.slide');
+  let i = 0;
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('on', k === i));
+    document.getElementById('count').textContent = (i + 1) + ' / ' + slides.length;
+    try { location.hash = i + 1; } catch (e) {}
+  }
+  document.getElementById('prev').onclick = () => show(i - 1);
+  document.getElementById('next').onclick = () => show(i + 1);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') show(i + 1);
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') show(i - 1);
+    if (e.key === 'f' || e.key === 'F') document.documentElement.requestFullscreen?.();
+  });
+  show((parseInt(location.hash.slice(1)) || 1) - 1);
+</script>
+</body>
+</html>
